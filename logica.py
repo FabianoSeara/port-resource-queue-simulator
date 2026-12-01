@@ -84,7 +84,7 @@ def process_truck(truck, equipment_list):
             truck["arrival_time"], truck["service_duration"]
         )
         print(
-            f"truck {plate} alocated equipment {available_equipment['equipment_id']} ({needed_type})"
+            f"Truck {plate} allocated equipment {available_equipment['equipment_id']} ({needed_type})"
         )
         return True
     else:
@@ -125,11 +125,11 @@ def print_report():
     else:
         average_duration = 0
 
-    print(f"served trucks: {served_count}")
-    print(f"waiting trucks: {waiting_count}")
-    print(f"total trucks: {served_count + waiting_count}")
-    print(f"total duration sum: {total_duration}")
-    print(f"average service time: {average_duration:.1f}")
+    print(f"Served trucks: {served_count}")
+    print(f"Waiting trucks: {waiting_count}")
+    print(f"Total trucks: {served_count + waiting_count}")
+    print(f"Total service time: {total_duration} min")
+    print(f"Average service time: {average_duration:.1f} min")
 
 
 def find_equipment_by_id(equipment_id, equipment_list):
@@ -207,5 +207,5 @@ def process_queue_after_release(equipment_id, equipment_list, trucks_list):
     next_truck = find_next_waiting_truck(needed_type, trucks_list)
 
     if next_truck:
-        print(f" Found Truck {next_truck['license_plate']} waiting for {needed_type}")
+        print(f"Found truck {next_truck['license_plate']} waiting for {needed_type}")
         process_truck(next_truck, equipment_list)

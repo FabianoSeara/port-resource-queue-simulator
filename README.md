@@ -25,60 +25,57 @@ port-resource-queue-simulator/
 ├── logica.py     # Business logic: allocation, release, queue, and report
 ├── main.py       # Runs the complete simulation and prints the reports
 └── README.md
+```
 
+## How the logic works (summary)
 
-How the logic works (summary)
+- Each truck has a required equipment type (`equipment_needed`).
+- `find_available_equipment` looks for a free equipment of that type.
+- If found, `process_truck` allocates the equipment and calculates the truck's departure time.
+- If not found, the truck remains waiting (`departure_time: None`).
+- When an equipment is released (`release_equipment`), `process_queue_after_release` automatically checks if any truck is waiting for that type and processes it (FIFO).
 
-Each truck has a required equipment type (equipment_needed).
-
-find_available_equipment looks for a free equipment of that type.
-
-If found, process_truck allocates the equipment and calculates the truck's departure time.
-
-If not found, the truck remains waiting (departure_time: None).
-
-When an equipment is released (release_equipment), process_queue_after_release automatically checks if any truck is waiting for that type and processes it (FIFO).
-
-
-How to run
+## How to run
 
 No dependencies to install — just Python 3.
 
+```bash
 git clone https://github.com/FabianoSeara/port-resource-queue-simulator.git
 cd port-resource-queue-simulator
 python main.py
+```
 
+## Example output
 
-Example Output
-
-truck ABC1234 allocated equipment 2 (RTG)
-truck AXF 3333 allocated equipment 5 (RS)
-truck GHI9012 allocated equipment 3 (RTG)
+```text
+Truck ABC1234 allocated equipment 2 (RTG)
+Truck AXF 3333 allocated equipment 5 (RS)
+Truck GHI9012 allocated equipment 3 (RTG)
 Truck JKL3456 waiting, no RS available.
 Truck DEF5678 waiting, no RTG available.
 ============================================================
 FINAL REPORT
 ============================================================
-served trucks: 3
-waiting trucks: 2
-total trucks: 5
-total duration sum: 75
-average service time: 25.0
+Served trucks: 3
+Waiting trucks: 2
+Total trucks: 5
+Total service time: 75 min
+Average service time: 25.0 min
 
 --- Simulating equipment 2 release ---
-Found Truck DEF5678 waiting for RTG
-truck DEF5678 allocated equipment 2 (RTG)
+Found truck DEF5678 waiting for RTG
+Truck DEF5678 allocated equipment 2 (RTG)
 ...
-served trucks: 5
-waiting trucks: 0
-
+Served trucks: 5
+Waiting trucks: 0
+```
 
 ## Next Steps
 
-□ Real-time simulation (clock ticking minute-by-minute) instead of manual releases
-□ Random test data generation (more trucks, more equipment)
-□ Export final report to CSV
+- [ ] Real-time simulation (clock ticking minute-by-minute) instead of manual releases
+- [ ] Random test data generation (more trucks, more equipment)
+- [ ] Export final report to CSV
 
 ---
 
-Project developed by Fabiano Seára as part of my portfolio for transitioning to a software development career, with AI (Claude) assistance in the learning process.
+Project developed by [Fabiano Seára](https://github.com/FabianoSeara) as part of my portfolio for transitioning into a software development career, with AI (Claude) assistance in the learning process.
